@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>砂糖橘的游戏空间</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        header {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s ease infinite;
+            background-size: 400% 400%;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .welcome-text {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #ff7e5f;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: #ff6b4a;
+        }
+        
+        .games-container {
+            display: none;
+            margin-top: 40px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .game-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+        
+        .game-card p {
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+        
+        .game-link {
+            display: inline-block;
+            padding: 10px 25px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .game-link:hover {
+            background: #3e8e41;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #5a6268;
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 40px;
+            text-align: left;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .instructions h2 {
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .welcome-text {
+                font-size: 1.2rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>欢迎来到砂糖橘的游戏空间</h1>
+            <p class="welcome-text">这里汇集了各种精彩的网页游戏，点击下方按钮开始探索吧！</p>
+            <a href="#" class="btn" id="select-game-btn">选择游戏</a>
+        </header>
+        
+        <div class="games-container" id="games-container">
+            <h2>游戏列表</h2>
+            <p>请选择一个游戏开始游玩</p>
+            
+            <div class="games-grid">
+                <div class="game-card">
+                    <h3>文字地牢逃生记</h3>
+                    <p>控制刘卫生逃避犯贱的追捕，收集武器反击！紧张刺激的文字冒险游戏。</p>
+                    <a href="escape-game/index.html" class="game-link">开始游戏</a>
+                </div>
+                
+                <div class="game-card">
+                    <h3>更多游戏</h3>
+                    <p>更多精彩游戏正在开发中，敬请期待！</p>
+                    <a href="#" class="game-link">即将上线</a>
+                </div>
+                
+                <div class="game-card">
+                    <h3>更多游戏</h3>
+                    <p>更多精彩游戏正在开发中，敬请期待！</p>
+                    <a href="#" class="game-link">即将上线</a>
+                </div>
+            </div>
+            
+            <a href="#" class="back-btn" id="back-btn">返回首页</a>
+        </div>
+        
+        <div class="instructions">
+            <h2>如何添加新游戏？</h2>
+            <ol>
+                <li>在您的服务器上创建一个新的文件夹，例如 "game2"</li>
+                <li>将游戏的HTML、CSS和JS文件放入该文件夹中</li>
+                <li>确保主入口文件命名为 index.html</li>
+                <li>编辑此页面，在games-grid中添加一个新的game-card</li>
+                <li>更新游戏链接指向您的新游戏文件夹，例如 href="game2/index.html"</li>
+                <li>根据需要更新游戏标题和描述</li>
+            </ol>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 砂糖橘的游戏空间 | 所有游戏仅供娱乐</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectGameBtn = document.getElementById('select-game-btn');
+            const backBtn = document.getElementById('back-btn');
+            const gamesContainer = document.getElementById('games-container');
+            const header = document.querySelector('header');
+            const instructions = document.querySelector('.instructions');
+            const footer = document.querySelector('footer');
+            
+            // 显示游戏选择界面
+            selectGameBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                header.style.display = 'none';
+                instructions.style.display = 'none';
+                footer.style.display = 'none';
+                gamesContainer.style.display = 'block';
+            });
+            
+            // 返回欢迎界面
+            backBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                gamesContainer.style.display = 'none';
+                header.style.display = 'block';
+                instructions.style.display = 'block';
+                footer.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
